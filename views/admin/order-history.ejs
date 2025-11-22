@@ -1,0 +1,59 @@
+<div class="container-fluid">
+    <div class="row flex-nowrap">
+<%- include('../partials/admin-sidebar') %>
+
+<div class="col py-3">
+    <div class="col overflow-auto h-100">
+      <div class="bg-light border rounded-3 p-3">
+        <h2 class="display-4">View Order History</h2>
+        <div class="table-responsive-md">
+          <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Borrower</th>
+                    <th>Borrower Email</th>
+                    <th>Book Title</th>
+                    <th>Book Added By</th>
+                    <th>Book Owner Email</th>
+                    <th>Borrow Date</th>
+                    <th>Return Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (orders.length > 0) { %>
+                    <% orders.forEach((order, i) => { %>
+                        <tr>
+                            <th scope="row"><%= i + 1 %></th>
+                            <td><%= order.borrowed_by.name %></td>
+                            <td><%= order.borrowed_by.email %></td>
+                            <!-- Check if borrowed_book exists before accessing its properties -->
+                            <td><%= order.borrowed_book ? order.borrowed_book.title : 'N/A' %></td>
+                            <td><%= order.borrowed_book && order.borrowed_book.userId ? order.borrowed_book.userId.name : 'N/A' %></td>
+                            <td><%= order.borrowed_book && order.borrowed_book.userId ? order.borrowed_book.userId.email : 'N/A' %></td>
+                            <td><%= new Date(order.borrow_date).toLocaleDateString() %></td>
+                            <td><%= order.return_date ? new Date(order.return_date).toLocaleDateString() : 'Not Returned' %></td>
+                            <td>
+                                <% if (order.status === 'Returned') { %>
+                                    <span class="badge bg-success">Returned</span>
+                                <% } else { %>
+                                    <span class="badge bg-warning text-dark">In Progress</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="9" class="text-center">No orders found.</td>
+                    </tr>
+                <% } %>
+                
+            </tbody>
+        </table>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>

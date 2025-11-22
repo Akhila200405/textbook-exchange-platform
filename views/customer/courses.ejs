@@ -1,0 +1,9 @@
+<div class="container">
+    <h2>Courses</h2>
+    <ul>
+      <% courses.forEach(course => { %>
+        <li><a href="/semesters/<%= course._id %>"><%= course.title %></a></li>
+      <% }) %>
+    </ul>
+  </div>
+  

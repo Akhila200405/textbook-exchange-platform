@@ -1,0 +1,146 @@
+<div class="container-fluid">
+  <div class="row flex-nowrap">
+    <%- include('../partials/admin-sidebar') %>
+    <div class="col py-3">
+      <div class="col overflow-auto h-100">
+        <div class="bg-light border rounded-3 p-3">
+          <h2 class="mb-3 display-4">Book Details</h2>
+          <div class="row">
+            <div class="col-md-8">
+              <% if (msg.length !== 0) { %>
+                <div class="alert alert-info fw-bold" role="alert">
+                  <%= msg %>
+                </div>
+              <% } %>
+              <table class="table table-borderless">
+                <tbody>
+                  <tr>
+                    <th scope="row">ISBN</th>
+                    <th>:</th>
+                    <td><%= book.isbn %></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Title</th>
+                    <th>:</th>
+                    <td><%= book.title %></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Author</th>
+                    <th>:</th>
+                    <td><%= book.author %></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Publish Year</th>
+                    <th>:</th>
+                    <td><%= book.publish_year %></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Price</th>
+                    <th>:</th>
+                    <td><%= book.price %></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Course</th>
+                    <th>:</th>
+                    <td><%= book.course %></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Semester</th>
+                    <th>:</th>
+                    <td><%= book.semester %></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Subject</th>
+                    <th>:</th>
+                    <td><%= book.subject %></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Description</th>
+                    <th>:</th>
+                    <td><%= book.description %></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Stock</th>
+                    <th>:</th>
+                    <td><%= book.stock %></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Cover Image</th>
+                    <th>:</th>
+                    <td><img id="img" src="<%= book.coverImagePath %>" alt="<%= book.title %>" width="150" height="200"></td>
+                  </tr>
+                </tbody>
+              </table>
+              <form action="/admin/book?_method=DELETE" method="POST" class="d-grid gap-2 d-md-block mb-0">
+                <a href="/admin/book" class="btn btn-secondary">Back to book list</a>
+                <a href="/admin/book/update/<%= book._id %>" class="btn btn-info">Edit Book</a>
+                <input type="hidden" name="book_id" value="<%= book._id %>" />
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure to delete this book?')">Delete Book</button>
+                <!-- ✅ New View Messages Button -->
+                <!-- ✅ FIXED: Call `fetchUsers(bookId)` -->
+                <button type="button" class="btn btn-warning" onclick="fetchUsers('<%= book._id %>')" data-bs-toggle="modal" data-bs-target="#messageModal">
+                  View Messages
+                </button>
+
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Message Modal -->
+<div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Users who sent messages</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="userList" class="list-group">
+          <p class="text-center">No messages found</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  async function fetchUsers(bookId) {
+    try {
+        const response = await fetch(`/admin/messages/${bookId}`);
+        const users = await response.json();
+        const userList = document.getElementById("userList");
+
+        userList.innerHTML = "";
+
+        if (!users.length) {
+            userList.innerHTML = "<p class='text-center'>No messages found</p>";
+            return;
+        }
+
+        users.forEach(user => {
+            const userCard = document.createElement("a");
+            userCard.className = "list-group-item list-group-item-action";
+            userCard.innerHTML = `<strong>${user.userName}</strong>: ${user.lastMessage}`;
+            userCard.href = `/admin/chat/${bookId}/${user.userId}`;
+
+            userList.appendChild(userCard);
+        });
+
+    } catch (error) {
+        console.error("Error fetching users:", error);
+    }
+}
+
+
+  function openChatModal( bookId) {
+      // Open the chat modal (reuse the chat feature you built)
+      fetchChatMessages(bookId, userId);
+      new bootstrap.Modal(document.getElementById("chatModal")).show();
+  }
+</script>

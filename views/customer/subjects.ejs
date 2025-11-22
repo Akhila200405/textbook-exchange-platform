@@ -1,0 +1,9 @@
+<div class="container">
+    <h2>Subjects</h2>
+    <ul>
+      <% subjects.forEach(subject => { %>
+        <li><a href="/books/<%= subject._id %>"><%= subject.name %></a></li>
+      <% }) %>
+    </ul>
+  </div>
+  

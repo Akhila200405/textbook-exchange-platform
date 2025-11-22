@@ -1,0 +1,56 @@
+<%- include('../partials/admin-sidebar') %>
+
+<div class="container mt-4">
+  <h2 class="mb-4">Main Dashboard - Course Management</h2>
+
+  <div class="row">
+    <div class="col-md-4">
+      <h4>Add Course</h4>
+      <form action="/admin/add-course" method="POST">
+        <div class="mb-3">
+          <label class="form-label">Course Title</label>
+          <input type="text" name="title" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Course</button>
+      </form>
+    </div>
+
+    <div class="col-md-4">
+      <h4>Add Semester</h4>
+      <form action="/admin/add-semester" method="POST">
+        <div class="mb-3">
+          <label class="form-label">Select Course</label>
+          <select name="courseId" class="form-select" required>
+            <% courses.forEach(course => { %>
+              <option value="<%= course._id %>"><%= course.title %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Semester Name</label>
+          <input type="text" name="name" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Semester</button>
+      </form>
+    </div>
+
+    <div class="col-md-4">
+      <h4>Add Subject</h4>
+      <form action="/admin/add-subject" method="POST">
+        <div class="mb-3">
+          <label class="form-label">Select Semester</label>
+          <select name="semesterId" class="form-select" required>
+            <% semesters.forEach(semester => { %>
+              <option value="<%= semester._id %>"><%= semester.name %> - <%= semester.courseTitle %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Subject Name</label>
+          <input type="text" name="name" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Subject</button>
+      </form>
+    </div>
+  </div>
+</div>
